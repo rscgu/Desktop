@@ -12,14 +12,12 @@ def encode(input_text, shift):
     # Create the alphabet list
     alphabet = [chr(i) for i in range(ord('a'), ord('z') + 1)]
 
-    # Encode the input text
+    # Encode the input text (convert to lowercase first)
     encoded_text = ""
-    for char in input_text:
+    for char in input_text.lower():
         if char.isalpha():
-            # Determine if character is uppercase or lowercase
-            base = ord('A') if char.isupper() else ord('a')
-            # Apply shift and wrap around alphabet
-            shifted = (ord(char) - base + shift) % 26 + base
+            # Apply shift and wrap around lowercase alphabet
+            shifted = (ord(char) - ord('a') + shift) % 26 + ord('a')
             encoded_text += chr(shifted)
         else:
             # Keep non-letter characters unchanged
@@ -48,6 +46,7 @@ def decode(input_text, shift):
     return decoded_text
 
 import datetime
+import string
 
 class BankAccount:
     """
@@ -84,12 +83,10 @@ class BankAccount:
 
         Args:
             amount (float): Amount to deposit (must be positive)
-
-        Raises:
-            Exception: If amount is negative
         """
-        if amount < 0:
-            raise Exception("Deposit amount cannot be negative")
+        if amount <= 0:
+            print("Deposit amount must be positive")
+            return
 
         self.balance += amount
         print(f"Deposit successful! New balance: ${self.balance:.2f}")
